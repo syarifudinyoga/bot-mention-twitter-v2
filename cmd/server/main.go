@@ -27,10 +27,16 @@ func main() {
 		BearerToken: cfg.BearerToken,
 	}
 
+	// h := &handler.Handler{
+	// 	Client:   client,
+	// 	Username: cfg.CrawlUsername,
+	// 	Interval: interval,
+	// }
 	h := &handler.Handler{
-		Client:   client,
-		Username: cfg.CrawlUsername,
-		Interval: interval,
+		Client:       client,
+		Username:     cfg.CrawlUsername,
+		Interval:     interval,
+		Subscription: cfg.SubscriptionType,
 	}
 
 	r := gin.Default()

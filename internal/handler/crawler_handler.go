@@ -8,9 +8,10 @@ import (
 )
 
 type Handler struct {
-	Client   *twitter.Client
-	Username string
-	Interval int
+	Client       *twitter.Client
+	Username     string
+	Interval     int
+	Subscription string
 }
 
 // StartCrawler godoc
@@ -22,7 +23,12 @@ type Handler struct {
 // @Router /crawler/start [post]
 func (h *Handler) StartCrawler(c *gin.Context) {
 
-	h.Client.StartIncomingWorker(h.Username, h.Interval)
+	// h.Client.StartIncomingWorker(h.Username, h.Interval)
+	h.Client.StartIncomingWorker(
+		h.Username,
+		h.Interval,
+		h.Subscription,
+	)
 
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Crawler started",

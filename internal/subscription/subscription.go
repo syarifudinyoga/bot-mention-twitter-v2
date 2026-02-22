@@ -1,6 +1,9 @@
 package subscription
 
-import "twitter-bot-v1/internal/config"
+import (
+	// "testing"
+	"twitter-bot-v1/internal/config"
+)
 
 func ResolveInterval(cfg *config.Config) int {
 
@@ -13,3 +16,19 @@ func ResolveInterval(cfg *config.Config) int {
 		return cfg.IntervalBasic
 	}
 }
+
+// func TestResolveInterval(t *testing.T) {
+
+// 	cfg := &config.Config{
+// 		SubscriptionType:   "pro",
+// 		IntervalBasic:      60,
+// 		IntervalPro:        15,
+// 		IntervalEnterprise: 5,
+// 	}
+
+// 	interval := ResolveInterval(cfg)
+
+// 	if interval != 15 {
+// 		t.Errorf("expected 15, got %d", interval)
+// 	}
+// }
